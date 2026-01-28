@@ -1,0 +1,211 @@
+<!-- Header Navigation -->
+<header class="sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+        <div class="container">
+            <!-- Brand Logo -->
+            <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}" aria-label="Agri Assistant Home">
+                <i class="fas fa-leaf fa-2x me-2"></i>
+                <div>
+                    <span class="fw-bold fs-4">Agri Assistant</span>
+                    <small class="d-block text-white-50" style="font-size: 0.7rem; line-height: 1;">
+                        Agricultural Intelligence Platform
+                    </small>
+                </div>
+            </a>
+            
+            <!-- Mobile Toggle Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" 
+                    aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Navigation Links -->
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/' %}active{% endif %}" 
+                           href="{% url 'home' %}" aria-current="page">
+                            <i class="fas fa-home me-1"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle {% if 'disease-detection' in request.path %}active{% endif %}" 
+                           href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-bug me-1"></i> Disease
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="{% url 'disease_detection' %}">
+                                    <i class="fas fa-search me-2"></i> Detect Disease
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-history me-2"></i> History
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-book me-2"></i> Disease Database
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle {% if 'market-price' in request.path %}active{% endif %}" 
+                           href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-chart-line me-1"></i> Market
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="{% url 'market_price' %}">
+                                    <i class="fas fa-search-dollar me-2"></i> Check Prices
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-chart-bar me-2"></i> Price Trends
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-bell me-2"></i> Price Alerts
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle {% if 'crop-health' in request.path %}active{% endif %}" 
+                           href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-heartbeat me-1"></i> Crop Health
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="{% url 'crop_health' %}">
+                                    <i class="fas fa-stethoscope me-2"></i> Health Analysis
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-calendar-alt me-2"></i> Care Schedule
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-cloud-sun me-2"></i> Weather Insights
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="offcanvas" data-bs-target="#helpOffcanvas">
+                            <i class="fas fa-question-circle me-1"></i> Help
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Right Side Actions -->
+                <div class="d-flex align-items-center">
+                    <!-- Theme Toggle -->
+                    <button class="btn btn-outline-light btn-sm me-2" data-theme-toggle 
+                            aria-label="Toggle theme" title="Toggle dark/light mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    
+                    <!-- User Dropdown -->
+                    {% if user.is_authenticated %}
+                    <div class="dropdown">
+                        <button class="btn btn-outline-light dropdown-toggle d-flex align-items-center" 
+                                type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user-circle me-2"></i>
+                            <span class="d-none d-md-inline">{{ user.username|truncatechars:15 }}</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-user me-2"></i> Profile
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-history me-2"></i> Analysis History
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-cog me-2"></i> Settings
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-sign-out-alt me-2"></i> Logout
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    {% else %}
+                    <div class="btn-group">
+                        <a href="#" class="btn btn-outline-light btn-sm" data-bs-toggle="modal" data-bs-target="#loginModal">
+                            <i class="fas fa-sign-in-alt me-1"></i> Login
+                        </a>
+                        <a href="#" class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#registerModal">
+                            <i class="fas fa-user-plus me-1"></i> Register
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Help Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="helpOffcanvas" aria-labelledby="helpOffcanvasLabel">
+        <div class="offcanvas-header bg-success text-white">
+            <h5 class="offcanvas-title" id="helpOffcanvasLabel">
+                <i class="fas fa-question-circle me-2"></i> Help & Support
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="list-group list-group-flush">
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="fas fa-book me-2 text-success"></i> Documentation
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="fas fa-video me-2 text-success"></i> Video Tutorials
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="fas fa-comments me-2 text-success"></i> FAQs
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="fas fa-headset me-2 text-success"></i> Contact Support
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="fas fa-bug me-2 text-success"></i> Report Issue
+                </a>
+            </div>
+            
+            <hr class="my-4">
+            
+            <div class="mb-3">
+                <h6 class="text-success"><i class="fas fa-info-circle me-2"></i> Quick Tips</h6>
+                <ul class="small">
+                    <li>Upload clear, well-lit images for best results</li>
+                    <li>Provide specific location for accurate weather data</li>
+                    <li>Check commodity spelling for accurate price results</li>
+                    <li>Use the quality image feature for adjusted prices</li>
+                </ul>
+            </div>
+            
+            <div class="alert alert-light border">
+                <h6 class="mb-2"><i class="fas fa-phone me-2"></i> Contact</h6>
+                <p class="small mb-1">Email: support@agriassistant.com</p>
+                <p class="small mb-0">Phone: +91 9876543210</p>
+            </div>
+        </div>
+    </div>
+</header>

@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+
+{% block title %}Market Price{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h3 class="mb-0"><i class="fas fa-chart-line"></i> Agricultural Commodity Prices</h3>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data" id="priceForm">
+                    {% csrf_token %}
+                    
+                    <!-- Commodity Input -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Commodity Name</label>
+                        <div class="input-group">
+                            {{ form.commodity }}
+                            <button class="btn btn-outline-secondary" type="button" 
+                                    data-bs-toggle="collapse" data-bs-target="#commodityList">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                        <small class="text-muted">e.g., Tomato, Wheat, Onion, Potato, etc.</small>
+                        
+                        <!-- Common Commodities Collapse -->
+                        <div class="collapse mt-2" id="commodityList">
+                            <div class="card card-body">
+                                <div class="row g-2">
+                                    {% for commodity in common_commodities %}
+                                    <div class="col-md-4 col-sm-6">
+                                        <button type="button" class="btn btn-sm btn-outline-success commodity-btn"
+                                                data-commodity="{{ commodity }}">
+                                            {{ commodity }}
+                                        </button>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quality Image Upload -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Quality Assessment Image (Optional)</label>
+                        {{ form.quality_image }}
+                        <small class="text-muted">Upload image for quality-based price adjustment</small>
+                    </div>
+
+                    <!-- Image Preview -->
+                    <div class="mb-4 text-center">
+                        <img id="qualityPreview" src="#" alt="Preview" 
+                             class="img-fluid rounded border" 
+                             style="max-height: 200px; display: none;">
+                    </div>
+
+                    <!-- Info Box -->
+                    <div class="alert alert-info">
+                        <h6><i class="fas fa-info-circle"></i> How Quality Affects Price:</h6>
+                        <ul class="mb-0">
+                            <li><strong>Grade A:</strong> Premium quality (+15% price)</li>
+                            <li><strong>Grade B:</strong> Standard quality (market price)</li>
+                            <li><strong>Grade C:</strong> Lower quality (-15% price)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-warning btn-lg px-5">
+                            <i class="fas fa-search-dollar"></i> Check Price
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Price Sources Info -->
+        <div class="card mt-4">
+            <div class="card-header bg-light">
+                <h5 class="mb-0"><i class="fas fa-database"></i> Data Sources</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3 mb-3">
+                        <div class="p-3 border rounded">
+                            <i class="fas fa-university fa-2x text-primary mb-2"></i>
+                            <h6>eNAM</h6>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="p-3 border rounded">
+                            <i class="fas fa-warehouse fa-2x text-success mb-2"></i>
+                            <h6>APMC</h6>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="p-3 border rounded">
+                            <i class="fas fa-chart-bar fa-2x text-info mb-2"></i>
+                            <h6>Agmarknet</h6>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="p-3 border rounded">
+                            <i class="fas fa-globe-asia fa-2x text-warning mb-2"></i>
+                            <h6>Government</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Commodity buttons
+    document.querySelectorAll('.commodity-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const commodity = this.getAttribute('data-commodity');
+            document.getElementById('id_commodity').value = commodity;
+        });
+    });
+
+    // Image preview
+    const qualityInput = document.querySelector('#id_quality_image');
+    const qualityPreview = document.getElementById('qualityPreview');
+    
+    if (qualityInput) {
+        qualityInput.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    qualityPreview.src = e.target.result;
+                    qualityPreview.style.display = 'block';
+                }
+                
+                reader.readAsDataURL(this.files[0]);
+            }
+        });
+    }
+
+    // Form submission loading
+    const form = document.getElementById('priceForm');
+    form.addEventListener('submit', function() {
+        const submitBtn = this.querySelector('button[type="submit"]');
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Fetching...';
+        submitBtn.disabled = true;
+    });
+});
+</script>
+{% endblock %}

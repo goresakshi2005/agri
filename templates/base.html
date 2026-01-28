@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered agricultural assistant for disease detection, market prices, and crop health analysis">
+    <meta name="keywords" content="agriculture, AI, crop disease, market price, plant health, farming">
+    <meta name="author" content="Agri Assistant">
+    
+    <title>Agri Assistant - {% block title %}Agricultural Intelligence Platform{% endblock %}</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/apple-touch-icon.png' %}">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js (for results pages) -->
+    {% block chart_css %}{% endblock %}
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+    <!-- Dashboard CSS (only for dashboard pages) -->
+    {% block dashboard_css %}{% endblock %}
+    
+    <!-- Page-specific CSS -->
+    {% block extra_css %}{% endblock %}
+    
+    <!-- CSRF Token for AJAX requests -->
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="{% static 'manifest.json' %}">
+    <meta name="theme-color" content="#28a745">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Agri Assistant - Agricultural Intelligence Platform">
+    <meta property="og:description" content="AI-powered agricultural assistant for disease detection, market prices, and crop health analysis">
+    <meta property="og:image" content="{% static 'images/og-image.jpg' %}">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta property="og:type" content="website">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Agri Assistant - Agricultural Intelligence Platform">
+    <meta name="twitter:description" content="AI-powered agricultural assistant for disease detection, market prices, and crop health analysis">
+    <meta name="twitter:image" content="{% static 'images/twitter-image.jpg' %}">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="{{ request.build_absolute_uri }}">
+    
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Agri Assistant",
+        "url": "{{ request.build_absolute_uri }}",
+        "description": "AI-powered agricultural assistant for disease detection, market prices, and crop health analysis",
+        "applicationCategory": "Agricultural Application",
+        "operatingSystem": "Web",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "author": {
+            "@type": "Organization",
+            "name": "Agri Assistant"
+        }
+    }
+    </script>
+    
+    <!-- Analytics Script (Place your Google Analytics or other tracking code here) -->
+    {% if not debug %}
+    <!-- Production Analytics Script -->
+    {% endif %}
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXX"
+        height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    
+    <!-- Skip to Main Content Link (Accessibility) -->
+    <a href="#main-content" class="skip-link sr-only sr-only-focusable">
+        Skip to main content
+    </a>
+    
+    <!-- Header Navigation -->
+    {% include 'partials/header.html' %}
+    
+    <!-- Breadcrumb Navigation (for nested pages) -->
+    {% block breadcrumb %}
+    {% if breadcrumbs %}
+    <nav aria-label="breadcrumb" class="bg-light py-2">
+        <div class="container">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}"><i class="fas fa-home"></i> Home</a></li>
+                {% for breadcrumb in breadcrumbs %}
+                    {% if forloop.last %}
+                    <li class="breadcrumb-item active" aria-current="page">{{ breadcrumb.name }}</li>
+                    {% else %}
+                    <li class="breadcrumb-item"><a href="{{ breadcrumb.url }}">{{ breadcrumb.name }}</a></li>
+                    {% endif %}
+                {% endfor %}
+            </ol>
+        </div>
+    </nav>
+    {% endif %}
+    {% endblock %}
+    
+    <!-- Main Content -->
+    <main id="main-content" class="flex-grow-1 {% block main_class %}{% endblock %}">
+        <!-- Page-specific alerts (for non-message framework alerts) -->
+        {% block alerts %}
+        {% if alert %}
+        <div class="container mt-3">
+            <div class="alert alert-{{ alert.type }} alert-dismissible fade show">
+                <div class="d-flex">
+                    {% if alert.type == 'success' %}
+                    <i class="fas fa-check-circle me-2 mt-1"></i>
+                    {% elif alert.type == 'danger' %}
+                    <i class="fas fa-exclamation-circle me-2 mt-1"></i>
+                    {% elif alert.type == 'warning' %}
+                    <i class="fas fa-exclamation-triangle me-2 mt-1"></i>
+                    {% else %}
+                    <i class="fas fa-info-circle me-2 mt-1"></i>
+                    {% endif %}
+                    <div>{{ alert.message|safe }}</div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        </div>
+        {% endif %}
+        {% endblock %}
+        
+        <!-- Page Title -->
+        {% block page_header %}
+        {% if page_title %}
+        <div class="container py-4">
+            <div class="row">
+                <div class="col">
+                    <h1 class="display-5 fw-bold text-success">
+                        {% if page_icon %}<i class="{{ page_icon }} me-2"></i>{% endif %}
+                        {{ page_title }}
+                    </h1>
+                    {% if page_subtitle %}
+                    <p class="lead text-muted">{{ page_subtitle }}</p>
+                    {% endif %}
+                </div>
+                {% block page_header_actions %}{% endblock %}
+            </div>
+        </div>
+        {% endif %}
+        {% endblock %}
+        
+        <!-- Main Content Block -->
+        {% block content %}
+        <!-- Content will be injected here by child templates -->
+        {% endblock %}
+        
+        <!-- Modal Container (for dynamic modals) -->
+        <div id="modal-container"></div>
+        
+        <!-- Toast Container (for notifications) -->
+        <div id="toast-container" class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999"></div>
+    </main>
+    
+    <!-- Footer -->
+    {% include 'partials/footer.html' %}
+    
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="btn btn-success btn-lg shadow" 
+            aria-label="Back to top" title="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+    
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-content">
+            <div class="spinner-border text-success" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-3">Processing your request...</p>
+        </div>
+    </div>
+    
+    <!-- Bootstrap 5 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="{% static 'js/main.js' %}"></script>
+    
+    <!-- Chart.js Custom Scripts (for results pages) -->
+    {% block chart_js %}{% endblock %}
+    
+    <!-- Page-specific JavaScript -->
+    {% block extra_js %}{% endblock %}
+    
+    <!-- Service Worker Registration (PWA) -->
+    <script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+            navigator.serviceWorker.register('{% static "js/service-worker.js" %}')
+            .then(function(registration) {
+                console.log('ServiceWorker registration successful with scope: ', registration.scope);
+            })
+            .catch(function(error) {
+                console.log('ServiceWorker registration failed: ', error);
+            });
+        });
+    }
+    </script>
+    
+    <!-- Initialize scripts after DOM loads -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+        
+        // Initialize popovers
+        var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+        var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+            return new bootstrap.Popover(popoverTriggerEl);
+        });
+        
+        // Handle form submissions
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                const submitBtn = this.querySelector('button[type="submit"]');
+                if (submitBtn && !this.classList.contains('no-loading')) {
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+                    submitBtn.disabled = true;
+                    
+                    // Re-enable after 30 seconds if still disabled
+                    setTimeout(() => {
+                        if (submitBtn.disabled) {
+                            submitBtn.innerHTML = '<i class="fas fa-redo"></i> Try Again';
+                            submitBtn.disabled = false;
+                        }
+                    }, 30000);
+                }
+            });
+        });
+        
+        // Back to Top button
+        const backToTop = document.getElementById('backToTop');
+        if (backToTop) {
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTop.style.display = 'block';
+                } else {
+                    backToTop.style.display = 'none';
+                }
+            });
+            
+            backToTop.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+        
+        // Handle print functionality
+        document.querySelectorAll('[data-print]').forEach(element => {
+            element.addEventListener('click', function() {
+                window.print();
+            });
+        });
+        
+        // Handle theme switching
+        const themeToggle = document.querySelector('[data-theme-toggle]');
+        if (themeToggle) {
+            themeToggle.addEventListener('click', function() {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                
+                const icon = this.querySelector('i');
+                if (icon) {
+                    icon.className = newTheme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+                }
+            });
+            
+            // Load saved theme
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+                const icon = themeToggle.querySelector('i');
+                if (icon) {
+                    icon.className = savedTheme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+                }
+            }
+        }
+        
+        // Handle AJAX CSRF token setup
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+        if (csrfToken) {
+            // Set up AJAX requests to include CSRF token
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRFToken': csrfToken
+                }
+            });
+            
+            // For vanilla fetch requests
+            window.csrfToken = csrfToken;
+        }
+        
+        // Handle offline detection
+        window.addEventListener('online', function() {
+            showToast('You are back online!', 'success');
+        });
+        
+        window.addEventListener('offline', function() {
+            showToast('You are offline. Some features may not work.', 'warning');
+        });
+        
+        // Helper function to show toast notifications
+        window.showToast = function(message, type = 'info') {
+            const toastContainer = document.getElementById('toast-container');
+            if (!toastContainer) return;
+            
+            const toastId = 'toast-' + Date.now();
+            const toast = document.createElement('div');
+            toast.id = toastId;
+            toast.className = `toast show align-items-center text-white bg-${type}`;
+            toast.setAttribute('role', 'alert');
+            toast.setAttribute('aria-live', 'assertive');
+            toast.setAttribute('aria-atomic', 'true');
+            
+            const icon = type === 'success' ? 'check-circle' :
+                        type === 'danger' ? 'exclamation-circle' :
+                        type === 'warning' ? 'exclamation-triangle' : 'info-circle';
+            
+            toast.innerHTML = `
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <i class="fas fa-${icon} me-2"></i>
+                        ${message}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" 
+                            data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                const toastElement = document.getElementById(toastId);
+                if (toastElement) {
+                    toastElement.remove();
+                }
+            }, 5000);
+        };
+        
+        // Show loading overlay
+        window.showLoading = function(message = 'Processing your request...') {
+            const overlay = document.getElementById('loadingOverlay');
+            if (overlay) {
+                overlay.querySelector('p').textContent = message;
+                overlay.style.display = 'flex';
+            }
+        };
+        
+        // Hide loading overlay
+        window.hideLoading = function() {
+            const overlay = document.getElementById('loadingOverlay');
+            if (overlay) {
+                overlay.style.display = 'none';
+            }
+        };
+        
+        // Handle image loading errors
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('error', function() {
+                this.src = '{% static "images/placeholder.jpg" %}';
+                this.alt = 'Image not available';
+            });
+        });
+        
+        // Auto-dismiss alerts after 5 seconds
+        setTimeout(() => {
+            document.querySelectorAll('.alert:not(.alert-permanent)').forEach(alert => {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            });
+        }, 5000);
+    });
+    
+    // Handle page visibility changes
+    document.addEventListener('visibilitychange', function() {
+        if (document.hidden) {
+            // Page is hidden
+            console.log('Page is hidden');
+        } else {
+            // Page is visible
+            console.log('Page is visible');
+        }
+    });
+    
+    // Handle beforeunload for form changes
+    window.addEventListener('beforeunload', function(e) {
+        const forms = document.querySelectorAll('form');
+        let hasUnsavedChanges = false;
+        
+        forms.forEach(form => {
+            if (form.classList.contains('needs-validation') && !form.classList.contains('saved')) {
+                hasUnsavedChanges = true;
+            }
+        });
+        
+        if (hasUnsavedChanges) {
+            e.preventDefault();
+            e.returnValue = '';
+            return '';
+        }
+    });
+    </script>
+</body>
+</html>

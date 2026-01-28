@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h1 class="display-4 text-success mb-3">
+        <i class="fas fa-leaf"></i> Welcome to Agri Assistant
+    </h1>
+    <p class="lead">AI-powered agricultural intelligence platform</p>
+    <p class="text-muted">Disease detection, market prices, and crop health analysis in one place</p>
+</div>
+
+<div class="row g-4">
+    <!-- Disease Detection Card -->
+    <div class="col-md-4">
+        <div class="card h-100 border-success">
+            <div class="card-body text-center">
+                <div class="icon-circle bg-success mb-3">
+                    <i class="fas fa-bug fa-2x text-white"></i>
+                </div>
+                <h3 class="card-title">Disease Detection</h3>
+                <p class="card-text">
+                    Upload plant images to detect diseases and get treatment recommendations using AI.
+                </p>
+                <ul class="text-start">
+                    <li>Image-based analysis</li>
+                    <li>AI-powered diagnosis</li>
+                    <li>Treatment solutions</li>
+                </ul>
+                <a href="{% url 'disease_detection' %}" class="btn btn-success mt-2">
+                    <i class="fas fa-play-circle"></i> Start Detection
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Market Price Card -->
+    <div class="col-md-4">
+        <div class="card h-100 border-warning">
+            <div class="card-body text-center">
+                <div class="icon-circle bg-warning mb-3">
+                    <i class="fas fa-chart-line fa-2x text-white"></i>
+                </div>
+                <h3 class="card-title">Market Prices</h3>
+                <p class="card-text">
+                    Get real-time agricultural commodity prices with quality-based adjustments.
+                </p>
+                <ul class="text-start">
+                    <li>Real-time prices</li>
+                    <li>Quality assessment</li>
+                    <li>Multiple sources</li>
+                </ul>
+                <a href="{% url 'market_price' %}" class="btn btn-warning mt-2">
+                    <i class="fas fa-search-dollar"></i> Check Prices
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Crop Health Card -->
+    <div class="col-md-4">
+        <div class="card h-100 border-info">
+            <div class="card-body text-center">
+                <div class="icon-circle bg-info mb-3">
+                    <i class="fas fa-heartbeat fa-2x text-white"></i>
+                </div>
+                <h3 class="card-title">Crop Health</h3>
+                <p class="card-text">
+                    Comprehensive crop health analysis with weather and soil data integration.
+                </p>
+                <ul class="text-start">
+                    <li>Weather integration</li>
+                    <li>Soil analysis</li>
+                    <li>Health recommendations</li>
+                </ul>
+                <a href="{% url 'crop_health' %}" class="btn btn-info mt-2">
+                    <i class="fas fa-stethoscope"></i> Analyze Health
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="row mt-5">
+    <div class="col-12">
+        <h2 class="text-center mb-4">How It Works</h2>
+        <div class="row">
+            <div class="col-md-3 text-center">
+                <div class="step-circle">1</div>
+                <h5>Upload/Input</h5>
+                <p>Upload images or provide details</p>
+            </div>
+            <div class="col-md-3 text-center">
+                <div class="step-circle">2</div>
+                <h5>AI Analysis</h5>
+                <p>Our AI analyzes the data</p>
+            </div>
+            <div class="col-md-3 text-center">
+                <div class="step-circle">3</div>
+                <h5>Get Results</h5>
+                <p>Receive detailed analysis</p>
+            </div>
+            <div class="col-md-3 text-center">
+                <div class="step-circle">4</div>
+                <h5>Take Action</h5>
+                <p>Implement recommendations</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.icon-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.step-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #28a745;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0 auto 15px;
+}
+
+.card {
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+</style>
+{% endblock %}
